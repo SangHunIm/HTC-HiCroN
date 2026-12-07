@@ -1,0 +1,6 @@
+defaults:
+  - default
+
+lr: 5e-5
+lr_scheduler: wl
+warmup_ratio: 0.1

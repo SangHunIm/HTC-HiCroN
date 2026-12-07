@@ -1,0 +1,20 @@
+defaults:
+  - default
+  - override encoder: llama_3_2_1b
+  - override criterion: hbm
+  - override postprocess: hidec
+
+# HiDEC (LLaMA decoder-only backbone, HBM objective) — the HiDEC LLaMA baseline in Table 2
+name: llama-hidec-hbm
+cls: llama-hidec-hbm
+dataset_cls: htc
+collator_cls: llama-hidec
+init_label_embed: true
+
+lora:
+  enabled: true
+  r: 64
+  lora_alpha: 128
+  lora_dropout: 0.05
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  bias: "none"

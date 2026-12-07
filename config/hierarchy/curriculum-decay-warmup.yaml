@@ -1,0 +1,13 @@
+defaults:
+  - default
+
+name: hicron
+params:
+  dynamic_neg_sampling: true
+  neg_sampling_start: 0.05
+  neg_sampling_end: 0.05
+  neg_sampling_peak: 0.5
+  neg_sampling_peak_value: 0.0
+  cross_path_mask: true
+  path_mask_prob: 0.1
+  use_distance: true

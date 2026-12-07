@@ -1,0 +1,11 @@
+defaults:
+  - criterion: bce
+  - postprocess: hidec
+  - encoder: bert_base_uncased
+
+name: ???
+cls: ???
+# Sub-hierarchy sequence generation dataset/collator (override in concrete model configs as needed).
+dataset_cls: htc
+collator_cls: hidec
+init_label_embed: false

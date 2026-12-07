@@ -1,0 +1,8 @@
+defaults:
+  - default
+
+cls: bce-dual-space
+params:
+  tau: 0.07
+  lambda_doc: 0.1
+  lambda_intra: 0.1

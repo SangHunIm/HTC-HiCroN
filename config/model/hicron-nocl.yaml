@@ -1,0 +1,10 @@
+defaults:
+  - default
+  - decoder: tree-distance-base
+  - override criterion: hbm
+  - override postprocess: hidec
+
+name: hicron-nocl
+cls: hicron-nocl
+dataset_cls: htc-curriculum
+collator_cls: hidec

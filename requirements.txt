@@ -1,0 +1,16 @@
+# Kept consistent with pyproject.toml (recommended: uv sync). Minimum versions that also work with pip.
+torch>=2.9.1
+lightning>=2.6.0
+torchmetrics>=1.8.2
+transformers>=4.57.3
+peft>=0.18.1
+wandb
+ipykernel
+anytree>=2.13.0
+hydra-core>=1.3.2
+omegaconf
+numpy
+scikit-learn
+bs4
+lxml
+ujson

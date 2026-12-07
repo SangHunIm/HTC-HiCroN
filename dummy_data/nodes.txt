@@ -1,0 +1,8 @@
+Root	Root node
+A	Category A
+B	Category B
+A1	Subcategory A1
+A2	Subcategory A2
+B1	Subcategory B1
+B2	Subcategory B2
+B1a	Leaf B1a

@@ -1,0 +1,35 @@
+[project]
+name = "hicron"
+version = "0.1.0"
+description = "HiCroN: Cross-Path Sub-Hierarchy Decoding with Negative Supervision for Hierarchical Text Classification"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "anytree>=2.13.0",
+    "bs4>=0.0.2",
+    "huggingface>=0.0.1",
+    "hydra-core>=1.3.2",
+    "ipykernel>=7.1.0",
+    "lightning>=2.6.0",
+    "lxml>=6.0.2",
+    "matplotlib>=3.10.8",
+    "peft>=0.18.1",
+    "scikit-learn>=1.7.2",
+    "seaborn>=0.13.2",
+    "torch>=2.9.1",
+    "torchmetrics>=1.8.2",
+    "transformers>=4.57.3",
+    "ujson>=5.11.0",
+    "wandb>=0.23.0",
+]
+
+# Pin torch to a CUDA 12.x build (cu126 index) for CUDA 12.x drivers.
+# With explicit=true this index applies only to torch; remove this block to use
+# the default (CUDA 13) wheels on newer drivers.
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }

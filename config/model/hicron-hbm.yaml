@@ -1,0 +1,11 @@
+defaults:
+  - default
+  - decoder: tree-distance-base
+  - override criterion: hbm-dual-space
+  - override postprocess: hidec
+
+name: hicron-hbm
+cls: hicron
+dataset_cls: htc-curriculum
+collator_cls: hidec
+proj_dim: 768

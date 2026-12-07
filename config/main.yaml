@@ -1,0 +1,46 @@
+defaults:
+  - data: nyt
+  - hierarchy: default
+  - model: hidec-hbm
+  - trainer: default
+  - logger: wandb
+  - checkpoint: default
+  - optim: default
+  - _self_
+  - override hydra/job_logging: disabled
+  - override hydra/hydra_logging: disabled
+
+dataset_name: ${data.dataset}
+num_labels: ???
+num_target_labels: ???
+logger_id: ???
+
+ckpt_path: null
+do_train: true
+do_test: true
+trials: 1
+
+# Device configuration (can be overridden via command line)
+devices: ???
+
+# run name
+name: ???
+
+# Hydra configuration
+hydra:
+  sweep:
+    dir: outputs/${data.dataset}/${name}/${now:%Y-%m-%d}/${now:%H-%M}-${uid:}
+    subdir: ${hydra.job.override_dirname}
+  run:
+    dir: outputs/${data.dataset}/${name}/${now:%Y-%m-%d}/${now:%H-%M}-${uid:}
+  job:
+    chdir: false  # Don't change working directory
+    config:
+      override_dirname:
+        exclude_keys:
+          - trainer
+          - devices
+          - hierarchy.params.neg_sampling_start
+          - hierarchy.params.neg_sampling_end
+          - hierarchy.params.neg_sampling_peak
+          - hierarchy.params.neg_sampling_peak_value
