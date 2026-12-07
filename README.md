@@ -2,7 +2,7 @@
 
 **Cross-Path Sub-Hierarchy Decoding with Negative Supervision for Hierarchical Text Classification**
 
-Anonymous supplementary code for the AAAI 2027 submission.
+Official code for the AAAI 2027 paper: Cross-Path Sub-Hierarchy Decoding with Negative Supervision for Hierarchical Text Classification.
 
 HiCroN is a scalable sub-hierarchy generation decoder for hierarchical text
 classification (HTC) that relaxes HiDEC's ancestor-only design along three
@@ -69,43 +69,6 @@ HiCroN/
 ├── dummy_data/                 # Toy hierarchy files illustrating the input format
 └── scripts/train_hicron.sh     # Example training commands
 ```
-
-## Paper Component ↔ Code Mapping
-
-Code comments cite the corresponding parts of the paper with the convention:
-**Eq. (n)** = equation n of the main paper; **Suppl., "..."** = the named
-section of the supplementary document.
-
-| Paper reference | Component | Implementation |
-| --- | --- | --- |
-| Eq. (1); Preliminaries | Ancestral mask (HiDEC) | `hierarchy.py: Hierarchy._build_ancestral_mask` |
-| Eq. (2); "Cross-path Mask" | Cross-path mask M^cp | `hierarchy.py: HiCroNHierarchy._build_cross_path_mask` |
-| Eq. (2); "Cross-path Mask" | Tree-distance bias b_dist | `common.py: TreeDistanceBias`, `decoder.py: TreeDistanceDecoder`, `llama_hidec.py: build_attention_mask` |
-| "Curriculum Negative Sampling" | Negative pool, sampling, top-down check | `hierarchy.py: HiCroNHierarchy.get_negative_node` |
-| "Curriculum Scheduling" (Table 6) | Piecewise-linear schedules | `dataset.py: HTCCurriculumNegDataset.set_epoch` |
-| Eq. (3); "Positive Path Masking" | Stochastic path dropout + cascade | `hierarchy.py: HiCroNHierarchy._build_cross_path_mask` (`path_mask_prob`) |
-| Eq. (4); "Dual-space Structural Contrastive Learning" | L_SupCon, L_doc, L_intra | `criterion.py: _supcon`, `_dual_space_contrastive_loss` |
-| Eq. (5) | Total objective | `criterion.py: *DualSpaceCriterion`, model `HiCroN*` variants |
-| "Implementation Details" | HBM base objective | `criterion.py: HBMChildCriterion`, model `*_HBM` variants |
-| Suppl., "Sub-Hierarchy Linearization" | Sub-hierarchy construction | `hierarchy.py: Hierarchy.nodes2shns / render_for_dataset` |
-| Suppl., "Training" | Per-unit child scoring | `common.py: SubHierarchyDecodeMixin.get_unit_logits` |
-| Suppl., "Inference: Recursive Hierarchy Decoding" | Level-wise expansion | `common.py: SubHierarchyDecodeMixin.sub_hierarchy_expansion`, `postprocess.py: HiDECPostprocess` |
-| Suppl., "Decoder-only adaptation" | Concatenated input + region masks | `llama_hidec.py: HiDECLlama` |
-| Suppl., "Label embedding initialization" | Path-based label embedding init | `llama_hidec.py: _init_label_embedding` (`init_label_embed`) |
-| Suppl., "Optimization" | AdamW + linear warmup-decay | `trainer.py: configure_optimizers`, `config/optim/*` |
-
-Model variant names (`model=` in Hydra):
-
-| Paper model | Encoder-decoder | Decoder-only |
-| --- | --- | --- |
-| HiDEC (BCE) | `hidec` | — |
-| HiDEC (HBM) | `hidec-hbm` | `llama-hidec-hbm` |
-| HiCroN (BCE) | `hicron-bce` | — |
-| HiCroN (HBM) | `hicron-hbm` | `llama-hicron-hbm` |
-| HiCroN w/o contrastive (Table 4) | `hicron-nocl` | — |
-
-The repository contains only the model variants, hierarchy classes, and configs
-used in the paper's experiments (Tables 2-7).
 
 ## Setup
 
